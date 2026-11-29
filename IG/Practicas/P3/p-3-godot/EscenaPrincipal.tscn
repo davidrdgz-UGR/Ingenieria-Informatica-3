@@ -2238,6 +2238,8 @@ script = ExtResource("2_nwmal")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1285099949]
 transform = Transform3D(0.76975787, 0.6378203, -0.025656715, -0.44726923, 0.56759477, 0.691221, 0.45543733, -0.5205973, 0.72218794, 0, 10.132008, 7.087096)
+visible = false
+shadow_enabled = true
 sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2089425966]
@@ -2671,11 +2673,13 @@ autoplay = &"wolfDash_A"
 
 [node name="Objeto Prueba" type="MeshInstance3D" parent="ObjetosP3" unique_id=749920645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48260832, 3.0072107)
+visible = false
 mesh = SubResource("SphereMesh_iffjt")
 surface_material_override/0 = SubResource("StandardMaterial3D_l726g")
 
 [node name="Objeto Prueba2" type="MeshInstance3D" parent="ObjetosP3" unique_id=1403353583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54559195, -2.8670874)
+visible = false
 mesh = SubResource("SphereMesh_8ijfc")
 surface_material_override/0 = SubResource("StandardMaterial3D_nwmal")
 
