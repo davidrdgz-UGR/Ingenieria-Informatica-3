@@ -2253,6 +2253,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_iffjt")
 [node name="ObjetosP3" type="Node3D" parent="." unique_id=1496868402]
 
 [node name="grua" type="MeshInstance3D" parent="ObjetosP3" unique_id=2115559328]
+visible = false
 
 [node name="Sketchfab_Scene" type="Node3D" parent="ObjetosP3/grua" unique_id=772807757]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
