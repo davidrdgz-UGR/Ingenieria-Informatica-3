@@ -4,12 +4,11 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qfxn0v62rweb"
-path="res://.godot/imported/gruaGancho.glb-92f9a81c0aedf4d386d250146b7ca6ea.scn"
+valid=false
 
 [deps]
 
 source_file="res://modelos3D/Grua2/gruaGancho.glb"
-dest_files=["res://.godot/imported/gruaGancho.glb-92f9a81c0aedf4d386d250146b7ca6ea.scn"]
 
 [params]
 

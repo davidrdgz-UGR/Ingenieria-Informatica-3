@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>documentacion.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="practica-3---ig">PRACTICA 3 - IG</h2>
+<p>Esta práctica se basa en construir una escena con modelos jerarquicos de forma que los nodos hijos actuen en base a los nodos padres y sus aplicaciones.</p>
+<p>En mi caso he implementado un modelo de grúa externo de una página web, al que más tarde le hemos hecho ciertos cambios para cumplir los requisitos de la práctica.</p>
+<p>También he incluido un modelo de un lobo corriendo alrededor de la grúa, fue un fallo buscando un modelo, ya que no contaba con articulaciones como tal, era un modelo entero, pero lo he dejado por ahi.</p>
+<p>Otro detalle curioso, al descargar el modelo de la grúa, esta no contaba con la articulacion del gancho, por lo que tuve que modificar el modelo manualmente mediante Blender, modificando la estructura real de este. ( De hecho en la escena hay una grua no visible, esa es la original, mientras que la gruaV2, cuenta con 2 hijos extras, que son la cuerda y el propio gancho como tal).</p>
+<p><img src="caps/cap1.png" alt="cap1"></p>
+<h3 id="1---diseño-y-grafo-de-escena">1 - Diseño y grafo de Escena</h3>
+<p>Para organizar la escena he utilizado una estructura jerárquica de nodos en Godot, manteniendo los elementos de las prácticas anteriores, como la cámara orbital, la iluminación y los ejes de coordenadas.</p>
+<p>El modelo principal es una grúa formada por diferentes piezas. Para poder controlar sus movimientos, he agrupado los elementos móviles mediante nodos Node3D, sobre los que se aplican las transformaciones.</p>
+<p>La movilidad de la grua se separa en 3 partes, movimiento veritcal de la grua general  ( usando W/S ), tras esto el brazo superior con movimiento horizontal ( usando A/D ), y finalmente el movimiento de gancho el cual sube y baja con cierto límite ( usando teclas Q/E ), cada uno con su script correspondiente para el movimiento.</p>
+<p>Por lo que la estructura, sin entrar demasiado en detalle quedaria tal que así:</p>
+<p><img src="caps/cap2.png" alt="cap2"></p>
+<h3 id="2---grua">2 - Grua</h3>
+<p>Como antes he explicado la grua se compone de muchos nodos pequeños, para la base y torre, y la parte superior se divide en unos 3-4 nodos como tal, además he separado el gancho para poder cumplir los requisitos.</p>
+<p>Primero agrupamos los nodos de la torre menos la base (dentro de SubeBaja), para que al subir o bajar de la sensacion de que se mete bajo tierra sin meter la base.</p>
+<p><img src="caps/cap3.png" alt="cap3">
+<img src="caps/cap4.png" alt="cap4"></p>
+<p>Despuúes la parte superior, llega a un nodo(Box021) que parece como una rotadora, por lo que nos aprovechamos de eso, que es basicamente el final de la torre y en base a eso giramos horizontalmente la parte superior de la torre. Metemos todos los nodos superiores, ya que giran juntos dentro de GiroSuperior.</p>
+<p><img src="caps/cap5.png" alt="cap5"></p>
+<p>Finalmente como hemos comentado antes separamos la cuerda y el gancho (Box69 y despues GanchoNodo), y finalmente le ponemos la articulacion al gancho.</p>
+<p><img src="caps/cap6.png" alt="cap6"></p>
+<h3 id="3---articulaciones-animaciones-y-scripts">3 - Articulaciones, animaciones y Scripts</h3>
+<p>Contamos con 3 scripts (subeBaja.gd, giroSuperior.gd y gancho.gd) , añadidos a los nodos SubeBaja, GiroSuperior y GanchoNodo respectivamente.</p>
+<p><strong>SubeBaja.gd</strong></p>
+<p>Este script es de lo más simple, simplemente añadimos una velocidad para nuestra tecla / animacion, y ciertos parámetros como posicion inicial, automatico que al hacer un input nos detecta que tecla pulsamos y en base a esta se usa la animacion automática ( Tecla -&gt; 2 ) o la manual ( Teclas W/S ).</p>
+<p>Simplemente se hace una transformación en base al eje Y.</p>
+<pre class="hljs"><code><div>
+
+extends Node3D
+
+@export var velocidad: float = 80.0
+@export var recorrido_auto: float = 400.0
+
+var automatico: bool = false
+var posicion_inicio: float = 0.0
+var direccion_auto: float = -1.0
+
+
+func _input(event: InputEvent) -&gt; void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_2:
+			automatico = !automatico
+
+			if automatico:
+				posicion_inicio = position.y
+				direccion_auto = -1.0
+
+
+func _process(delta: float) -&gt; void:
+	if automatico:
+		animacion_automatica(delta)
+	else:
+		if Input.is_key_pressed(KEY_W):
+			position.y += velocidad * delta
+
+		if Input.is_key_pressed(KEY_S):
+			position.y -= velocidad * delta
+
+
+func animacion_automatica(delta: float) -&gt; void:
+	position.y += velocidad * direccion_auto * delta
+
+	# Cuando baja la distancia indicada, empieza a subir
+	if position.y &lt;= posicion_inicio - recorrido_auto:
+		position.y = posicion_inicio - recorrido_auto
+		direccion_auto = 1.0
+
+	# Cuando regresa al inicio, vuelve a bajar
+	elif position.y &gt;= posicion_inicio:
+		position.y = posicion_inicio
+		direccion_auto = -1.0
+
+</div></code></pre>
+<p><strong>giroSuperior.gd</strong></p>
+<p>La teoría es la misma, damos una velocidad, en este caso un angulo de rotacion en base al eje Y para el giro, y ciertas variables para que al detectar una tecla se decida si la animación es automática ( Tecla 1 ) o manual ( Teclas A/D ).</p>
+<pre class="hljs"><code><div>
+
+extends Node3D
+
+@export var velocidad_giro: float = 30.0
+
+var automatico: bool = false
+var angulo_recorrido: float = 0.0
+var direccion_auto: float = 1.0
+
+
+func _input(event: InputEvent) -&gt; void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_1:
+			automatico = !automatico
+
+			if automatico:
+				angulo_recorrido = 0.0
+				direccion_auto = 1.0
+
+
+func _process(delta: float) -&gt; void:
+	if automatico:
+		animacion_automatica(delta)
+	else:
+		if Input.is_key_pressed(KEY_A):
+			rotation.y += deg_to_rad(velocidad_giro * delta)
+
+		if Input.is_key_pressed(KEY_D):
+			rotation.y -= deg_to_rad(velocidad_giro * delta)
+
+
+func animacion_automatica(delta: float) -&gt; void:
+	var paso: float = minf(
+		velocidad_giro * delta,
+		360.0 - angulo_recorrido
+	)
+
+	rotation.y += deg_to_rad(paso * direccion_auto)
+	angulo_recorrido += paso
+
+	# Tras completar 360 grados, invertir el giro
+	if angulo_recorrido &gt;= 360.0:
+		angulo_recorrido = 0.0
+		direccion_auto *= -1.0
+
+
+</div></code></pre>
+<p><strong>gancho.gd</strong></p>
+<p>Este añade un par de detalles más, con limites incluso para el movimiento manual, los anteriores incluyen un recorrido por defecto para la animacion automática, aqui juntamos los nodos de la cuerda y gancho, y como en el primer script le aplicamos una transformación al eje Y (visualmente, ya que en principio es el Eje Z local), y dependiendo de la variable de dirección subira o bajará.</p>
+<p>Al igual tenemos animación automática (Tecla -&gt; 3) y manual ( Teclas -&gt; Q/E )</p>
+<pre class="hljs"><code><div>
+
+extends Node3D
+
+@export var velocidad: float = 50.0
+@export var recorrido_maximo: float = 300.0
+@export var recorrido_auto: float = 250.0
+
+var posicion_inicial: float
+var automatico: bool = false
+var direccion_auto: float = 1.0
+
+var limite_auto_min: float
+var limite_auto_max: float
+
+
+func _ready() -&gt; void:
+	posicion_inicial = position.z
+
+
+func _input(event: InputEvent) -&gt; void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_3:
+			automatico = !automatico
+
+			if automatico:
+				var maximo: float = posicion_inicial + recorrido_maximo
+
+				limite_auto_min = maxf(
+					posicion_inicial,
+					position.z - recorrido_auto
+				)
+
+				limite_auto_max = minf(
+					maximo,
+					limite_auto_min + recorrido_auto
+				)
+
+				direccion_auto = 1.0
+				if position.z &gt;= limite_auto_max:
+					direccion_auto = -1.0
+
+
+func _process(delta: float) -&gt; void:
+	if automatico:
+		animacion_automatica(delta)
+	else:
+		if Input.is_key_pressed(KEY_Q):
+			position.z += velocidad * delta
+
+		if Input.is_key_pressed(KEY_E):
+			position.z -= velocidad * delta
+
+		position.z = clampf(
+			position.z,
+			posicion_inicial,
+			posicion_inicial + recorrido_maximo
+		)
+
+
+func animacion_automatica(delta: float) -&gt; void:
+	position.z += velocidad * direccion_auto * delta
+
+	if position.z &gt;= limite_auto_max:
+		position.z = limite_auto_max
+		direccion_auto = -1.0
+
+	elif position.z &lt;= limite_auto_min:
+		position.z = limite_auto_min
+		direccion_auto = 1.0
+
+
+</div></code></pre>
+<h3 id="4---extra">4 - Extra</h3>
+<p><strong>Dependencias y animaciones</strong></p>
+<p>La grúa cuenta con tres articulaciones: SubeBaja es independiente, mientras que GiroSuperior depende de ella y GanchoNodo depende de ambas, heredando las transformaciones de sus nodos padres.</p>
+<p>Cada articulación dispone de movimiento manual y animación automática, que puede activarse o desactivarse mediante las teclas 1, 2 y 3, permitiendo ejecutar los tres movimientos simultáneamente.</p>
+<p>Bueno, hay muchos detalles no explicados, pero son de prácticas anteriores, como la cámara, a la que además he adaptado para que empiece desde el punto en la que la dejamos en el inspector, ejes, iluminación, plataforma y entorno para que sea más amena la visualización de la práctica.</p>
+<p>Como mencioné antes también hay un lobo, con animación propia al que se le ha añadido un simple script para que vaya girando mientras hace la animación ( la cuál se podía activar desde el Importador Avanzado y la propia Interfaz Gráfica).</p>
+<p>En esta práctica es mas complejo la busqueda y adaptación del modelo que los propios scripts, hay que tener muchos detalles en cuenta, como su distribución de nodos y piezas y como gestionarlos.</p>
+<p><img src="caps/cap7.png" alt="cap7"></p>
+
+</body>
+</html>
