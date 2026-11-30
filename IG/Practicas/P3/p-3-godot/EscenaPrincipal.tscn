@@ -2253,7 +2253,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_iffjt")
 [node name="ObjetosP3" type="Node3D" parent="." unique_id=1496868402]
 
 [node name="grua" type="MeshInstance3D" parent="ObjetosP3" unique_id=2115559328]
-visible = false
 
 [node name="Sketchfab_Scene" type="Node3D" parent="ObjetosP3/grua" unique_id=772807757]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
@@ -2664,11 +2663,11 @@ script = ExtResource("3_ti6ls")
 [node name="Running Wolf by Google Data Arts Team - MyLvUaAaXO" parent="ObjetosP3/Lobo" unique_id=1190668317 instance=ExtResource("2_l726g")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, -1.5881171)
 
-[node name="wolfDash_A" parent="ObjetosP3/Lobo/Running Wolf by Google Data Arts Team - MyLvUaAaXO" index="0" unique_id=1248274917]
+[node name="wolfDash_A" parent="ObjetosP3/Lobo/Running Wolf by Google Data Arts Team - MyLvUaAaXO" index="0" unique_id=1740782745]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -553.9479)
 blend_shapes/wolfDash_A_001 = 1.0
 
-[node name="AnimationPlayer" parent="ObjetosP3/Lobo/Running Wolf by Google Data Arts Team - MyLvUaAaXO" index="1" unique_id=1518827513]
+[node name="AnimationPlayer" parent="ObjetosP3/Lobo/Running Wolf by Google Data Arts Team - MyLvUaAaXO" index="1" unique_id=1182220845]
 autoplay = &"wolfDash_A"
 
 [node name="Objeto Prueba" type="MeshInstance3D" parent="ObjetosP3" unique_id=749920645]
