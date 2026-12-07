@@ -7,7 +7,7 @@ import json
 import os
 
 # Activar o desactivar las salidas de depuración  / añadido en func.py
-modoDebug = False
+modoDebug = True
 
 # Bloqueo para proteger la lista de tareas, el contador y datos.json
 bloqueoDatos = Lock()
