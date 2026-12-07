@@ -1,0 +1,15 @@
+{
+    "contador": 3,
+    "tareas": [
+        {
+            "codigo": "T-001",
+            "hora": "15:30:12",
+            "texto": "Revisar los logs"
+        },
+        {
+            "codigo": "T-002",
+            "hora": "15:32:45",
+            "texto": "Actualizar el servidor"
+        }
+    ]
+}
