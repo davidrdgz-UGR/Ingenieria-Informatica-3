@@ -1,3 +1,5 @@
+import os
+
 # ================= CONFIGURACIÓN DE RED =================
 
 # Dirección IP del servidor (utilizada por el cliente)
@@ -35,3 +37,9 @@ timeoutConexion = 5
 
 # Tiempo máximo para recibir una respuesta
 timeoutRespuesta = 15
+
+
+# ================= CONFIGURACIÓN DEL ALMACENAMIENTO =================
+
+# Ruta del archivo de almacenamiento
+rutaDatos = os.path.join( os.path.dirname(os.path.abspath(__file__)) , "datos.json" )

@@ -1,5 +1,6 @@
 from threading import Lock, Event
 from collections import deque
+
 from config import maxEventos
 
 
@@ -7,17 +8,23 @@ class EstadoServidor:
 
     def __init__(self):
 
-        # Gestión de tareas
+        # Lista de tareas pendientes
         self.tareas = []
+
+        # Contador para generar códigos únicos
         self.contador = 1
 
-        # Gestión de conexiones
+        # Registro de conexiones activas
         self.conexionesActivas = {}
+
+        # Contador para identificar las conexiones
         self.contadorConexiones = 1
 
-        # Historial de actividad
+        # Historial de conexiones y acciones
         self.historialConexiones = deque(maxlen=maxEventos)
 
-        # Control de concurrencia
+        # Bloqueo para proteger los datos compartidos
         self.bloqueoDatos = Lock()
+
+        # Evento que indica que el servidor se está cerrando
         self.detenerServidor = Event()
