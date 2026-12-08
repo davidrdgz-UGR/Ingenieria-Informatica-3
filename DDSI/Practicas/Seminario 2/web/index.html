@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actividades · Gestión del gimnasio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container"><strong>Gestión del gimnasio</strong><span>Seminario 2 · Demo local</span></div>
+  </header>
+  <main class="container">
+    <h1>Actividades del gimnasio</h1>
+    <p class="intro">Consulta las plazas disponibles y reserva una para un socio.</p>
+    <section class="layout" aria-label="Gestión de reservas">
+      <div id="activities" class="activities" aria-label="Actividades disponibles"></div>
+      <section class="panel" aria-labelledby="booking-title">
+        <h2 id="booking-title">Reservar plaza</h2>
+        <form id="booking">
+          <label for="activity">Actividad</label>
+          <select id="activity" required></select>
+          <label for="member">Socio</label>
+          <select id="member" required></select>
+          <button type="submit">Confirmar reserva</button>
+        </form>
+        <p id="feedback" role="status"></p>
+        <h3>Socios inscritos</h3>
+        <ul id="booked-members"></ul>
+      </section>
+    </section>
+  </main>
+  <template id="activity-card">
+    <article class="card">
+      <p class="schedule"></p>
+      <h2></h2>
+      <p class="details"></p>
+      <p class="availability"></p>
+      <button type="button" class="secondary">Seleccionar actividad</button>
+    </article>
+  </template>
+</body>
+
+</html>
