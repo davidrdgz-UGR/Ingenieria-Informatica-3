@@ -1,35 +1,49 @@
-const activities = [
-  { id: "yoga", name: "Yoga", schedule: "Lunes · 18:00", room: "Sala 1", instructor: "Lucía", capacity: 4 },
-  { id: "ciclo", name: "Ciclo indoor", schedule: "Martes · 19:00", room: "Sala de ciclo", instructor: "Mario", capacity: 2 },
-  { id: "fuerza", name: "Circuito de fuerza", schedule: "Jueves · 17:30", room: "Sala funcional", instructor: "Nora", capacity: 3 },
-  { id: "pilates", name: "Pilates", schedule: "Viernes · 18:30", room: "Sala 1", instructor: "Lucía", capacity: 5 },
-];
-const members = [
-  { id: "ana", name: "Ana Romero" },
-  { id: "bruno", name: "Bruno Vidal" },
-  { id: "carla", name: "Carla León" },
-  { id: "diego", name: "Diego Martín" },
-];
-const initialBookings = { yoga: ["ana"], ciclo: ["ana", "bruno"], fuerza: [], pilates: ["carla"] };
-const storageKey = "ddsi-seminario2-reservas-v1";
-
 const activityList = document.querySelector("#activities");
 const template = document.querySelector("#activity-card");
 const activitySelect = document.querySelector("#activity");
-const memberSelect = document.querySelector("#member");
+const memberOptions = document.querySelector("#member-options");
 const bookedMembers = document.querySelector("#booked-members");
+const form = document.querySelector("#booking");
+const submit = form.querySelector("button");
 const feedback = document.querySelector("#feedback");
+const summary = document.querySelector("#summary");
+const availableOnly = document.querySelector("#available-only");
+const refresh = document.querySelector("#refresh");
+const facilityFilter = document.querySelector("#filter-facility");
+const monitorFilter = document.querySelector("#filter-monitor");
+const statusFilter = document.querySelector("#filter-status");
+const createActivity = document.querySelector("#create-activity");
+const editor = document.querySelector("#activity-editor");
+const activityForm = document.querySelector("#activity-form");
+const editFeedback = document.querySelector("#edit-feedback");
+const deleteActivity = document.querySelector("#delete-activity");
 
-function readBookings() {
-  const saved = localStorage.getItem(storageKey);
-  return saved === null ? initialBookings : JSON.parse(saved);
+let schedule;
+let busy = false;
+let editingId;
+
+function fillOptions(select, items, placeholder) {
+  const value = select.value;
+  const options = items.map(item => new Option(item.name, item.id));
+  if (placeholder) options.unshift(new Option(placeholder, ""));
+  select.replaceChildren(...options);
+  if (options.some(option => option.value === value)) select.value = value;
 }
 
-let bookings = initialBookings;
-try {
-  bookings = readBookings();
-} catch {
-  showFeedback("El navegador no pudo leer las reservas guardadas.", true);
+function openEditor(activity) {
+  editingId = activity?.id;
+  document.querySelector("#activity-editor-title").textContent = activity ? "Editar actividad" : "Añadir actividad";
+  activityForm.reset();
+  fillOptions(activityForm.elements.facilityId, schedule.facilities.filter(row => row.status === "disponible"), "Selecciona instalación");
+  fillOptions(activityForm.elements.monitorId, schedule.monitors.filter(row => row.status === "activo"), "Selecciona monitor");
+  if (activity) {
+    for (const field of ["name", "facilityId", "monitorId", "startsAt", "capacity"]) {
+      activityForm.elements.namedItem(field).value = activity[field];
+    }
+  }
+  deleteActivity.hidden = !activity;
+  editFeedback.textContent = "";
+  editor.showModal();
 }
 
 function showFeedback(message, isError = false) {
@@ -37,71 +51,208 @@ function showFeedback(message, isError = false) {
   feedback.classList.toggle("error", isError);
 }
 
+function selectedActivity() {
+  return schedule?.activities.find(activity => activity.id === activitySelect.value);
+}
+
+function updateControls() {
+  activitySelect.disabled = busy || !schedule?.activities.length;
+  memberOptions.disabled = busy || !selectedActivity()?.available;
+  submit.disabled = memberOptions.disabled || !memberOptions.querySelector("input:checked");
+  refresh.disabled = busy;
+  createActivity.disabled = busy || !schedule;
+  for (const button of document.querySelectorAll("#activities button, #booked-members button")) {
+    button.disabled = busy;
+  }
+  for (const button of activityForm.querySelectorAll("button")) button.disabled = busy;
+}
+
 function renderActivities() {
+  if (!schedule) return;
+  const { activities } = schedule;
+  const free = activities.reduce((total, activity) => total + activity.available, 0);
+  summary.textContent = `${activities.length} actividades · ${free} plazas libres en total`;
   activityList.replaceChildren();
-  for (const activity of activities) {
+
+  const visible = activities.filter(activity =>
+    (!availableOnly.checked || activity.available > 0)
+    && (!facilityFilter.value || activity.facilityId === facilityFilter.value)
+    && (!monitorFilter.value || activity.monitorId === monitorFilter.value)
+    && (!statusFilter.value || activity.status === statusFilter.value));
+  if (!visible.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No hay actividades que coincidan con los filtros.";
+    activityList.append(empty);
+  }
+
+  for (const activity of visible) {
     const card = template.content.cloneNode(true);
-    const available = activity.capacity - bookings[activity.id].length;
     card.querySelector("h2").textContent = activity.name;
-    card.querySelector(".schedule").textContent = activity.schedule;
-    card.querySelector(".details").textContent = activity.room + " · " + activity.instructor;
+    const [day, time] = activity.startsAt.split("T");
+    card.querySelector(".schedule").textContent = `${day.split("-").reverse().join("/")} · ${time} · ${activity.status}`;
+    card.querySelector(".details").textContent = `${activity.room} · ${activity.instructor}`;
     const availability = card.querySelector(".availability");
-    availability.textContent = available === 0 ? "Completa" : available + " de " + activity.capacity + " plazas libres";
-    availability.classList.toggle("full", available === 0);
-    const selectButton = card.querySelector("button");
-    selectButton.setAttribute("aria-label", "Seleccionar " + activity.name);
-    selectButton.addEventListener("click", () => {
+    availability.textContent = activity.available === 0
+      ? "Completa"
+      : `${activity.available} de ${activity.capacity} plazas libres`;
+    availability.classList.toggle("full", activity.available === 0);
+
+    const occupancy = card.querySelector("progress");
+    occupancy.max = activity.capacity;
+    occupancy.value = activity.memberIds.length;
+    occupancy.setAttribute("aria-label", `Ocupación de ${activity.name}`);
+
+    const button = card.querySelector(".select-activity");
+    button.setAttribute("aria-label", `Seleccionar ${activity.name}`);
+    button.addEventListener("click", () => {
       activitySelect.value = activity.id;
       activitySelect.dispatchEvent(new Event("change"));
-      memberSelect.focus();
+      const firstMember = memberOptions.querySelector("input:not(:disabled)");
+      (memberOptions.disabled ? activitySelect : firstMember ?? activitySelect).focus();
     });
+    const edit = card.querySelector(".edit-activity");
+    edit.setAttribute("aria-label", `Editar ${activity.name}`);
+    edit.addEventListener("click", () => openEditor(activity));
     activityList.append(card);
   }
 }
 
 function renderMembers() {
-  const names = bookings[activitySelect.value].map(id => members.find(member => member.id === id).name);
+  const activity = selectedActivity();
+  const checked = new Set([...memberOptions.querySelectorAll("input:checked")].map(input => input.value));
+  for (const label of memberOptions.querySelectorAll("label")) label.remove();
+  memberOptions.querySelector("p")?.remove();
   bookedMembers.replaceChildren();
-  for (const name of names.length ? names : ["Aún no hay reservas."]) {
+  if (!activity) return;
+
+  const eligible = schedule.members.filter(member => member.status === "activo" && !activity.memberIds.includes(member.id));
+  if (!eligible.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No hay socios activos disponibles para inscribir.";
+    memberOptions.append(empty);
+  }
+  for (const member of eligible) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    label.className = "filter";
+    input.type = "checkbox";
+    input.value = member.id;
+    input.checked = checked.has(member.id);
+    label.append(input, member.name);
+    memberOptions.append(label);
+  }
+
+  if (!activity.memberIds.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "Aún no hay reservas.";
+    bookedMembers.append(empty);
+  }
+
+  for (const member of schedule.members.filter(item => activity.memberIds.includes(item.id))) {
     const item = document.createElement("li");
-    item.textContent = name;
+    const name = document.createElement("span");
+    const cancel = document.createElement("button");
+    name.textContent = member.name;
+    cancel.type = "button";
+    cancel.className = "secondary";
+    cancel.textContent = "Cancelar";
+    cancel.setAttribute("aria-label", `Cancelar la reserva de ${member.name}`);
+    cancel.addEventListener("click", async () => {
+      await request(`/api/bookings/${encodeURIComponent(activity.id)}/${encodeURIComponent(member.id)}`, { method: "DELETE" });
+      activitySelect.focus();
+    });
+    item.append(name, cancel);
     bookedMembers.append(item);
   }
 }
 
-for (const activity of activities) activitySelect.add(new Option(activity.name, activity.id));
-for (const member of members) memberSelect.add(new Option(member.name, member.id));
+function renderSchedule() {
+  fillOptions(activitySelect, schedule.activities);
+  fillOptions(facilityFilter, schedule.facilities, "Todas");
+  const monitors = new Map(schedule.monitors.map(row => [row.id, row]));
+  for (const row of schedule.activities) monitors.set(row.monitorId, { id: row.monitorId, name: row.instructor });
+  fillOptions(monitorFilter, [...monitors.values()], "Todos");
+  renderActivities();
+  renderMembers();
+}
+
+async function request(path, options, fromEditor = false) {
+  if (busy) return;
+  busy = true;
+  updateControls();
+  const report = (message, error = false) => {
+    if (fromEditor) editFeedback.textContent = message;
+    else showFeedback(message, error);
+  };
+  report("Consultando el servidor…");
+
+  try {
+    const response = await fetch(path, options);
+    const data = await response.json();
+    if (!response.ok) {
+      report(data.message, true);
+      if (!schedule) summary.textContent = "No se pudieron cargar las actividades.";
+      return;
+    }
+
+    schedule = data;
+    renderSchedule();
+    if (fromEditor) editor.close();
+    showFeedback(data.message ?? "");
+  } catch {
+    if (!schedule) summary.textContent = "No se pudieron cargar las actividades.";
+    report("No se pudo obtener una respuesta del servidor. Actualiza la lista para comprobar el estado.", true);
+  } finally {
+    busy = false;
+    updateControls();
+  }
+}
 
 activitySelect.addEventListener("change", () => {
   showFeedback("");
+  for (const input of memberOptions.querySelectorAll("input:checked")) input.checked = false;
   renderMembers();
+  updateControls();
 });
 
-document.querySelector("#booking").addEventListener("submit", event => {
-  event.preventDefault();
-  const activity = activities.find(item => item.id === activitySelect.value);
-  const member = members.find(item => item.id === memberSelect.value);
-  if (!activity || !member) return;
-
-  try {
-    bookings = readBookings();
-    const enrolled = bookings[activity.id];
-    if (enrolled.includes(member.id)) {
-      showFeedback(member.name + " ya tiene una reserva en " + activity.name + ".", true);
-    } else if (enrolled.length >= activity.capacity) {
-      showFeedback("No quedan plazas para " + activity.name + ".", true);
-    } else {
-      const updated = { ...bookings, [activity.id]: [...enrolled, member.id] };
-      localStorage.setItem(storageKey, JSON.stringify(updated));
-      bookings = updated;
-      showFeedback("Reserva confirmada para " + member.name + " en " + activity.name + ".");
-    }
+for (const filter of [availableOnly, facilityFilter, monitorFilter, statusFilter]) {
+  filter.addEventListener("change", () => {
     renderActivities();
-    renderMembers();
-  } catch {
-    showFeedback("El navegador no pudo guardar la reserva.", true);
+    updateControls();
+  });
+}
+memberOptions.addEventListener("change", updateControls);
+refresh.addEventListener("click", () => request("/api/schedule"));
+document.querySelector("#activities-module").addEventListener("moduleopen", () => request("/api/schedule"));
+createActivity.addEventListener("click", () => openEditor());
+document.querySelector("#close-editor").addEventListener("click", () => editor.close());
+editor.addEventListener("cancel", event => { if (busy) event.preventDefault(); });
+activityForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(activityForm));
+  data.capacity = Number(data.capacity);
+  request(editingId ? `/api/activities/${encodeURIComponent(editingId)}` : "/api/activities", {
+    method: editingId ? "PUT" : "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  }, true);
+});
+deleteActivity.addEventListener("click", () => {
+  if (confirm("¿Eliminar la actividad y sus reservas?")) {
+    request(`/api/activities/${encodeURIComponent(editingId)}`, { method: "DELETE" }, true);
   }
 });
 
-renderActivities();
-renderMembers();
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  request("/api/bookings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      activityId: activitySelect.value,
+      memberIds: [...memberOptions.querySelectorAll("input:checked")].map(input => input.value),
+    }),
+  });
+});
+
+request("/api/schedule");

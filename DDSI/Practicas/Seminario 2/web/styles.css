@@ -35,7 +35,35 @@ body {
 }
 
 main {
-  padding-block: clamp(2rem, 6vw, 4rem);
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.tabs,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.tabs {
+  border-bottom: 1px solid #d5e2df;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tabs button[aria-current] {
+  color: #fff;
+  background: #086455;
+}
+
+.filters label:not(.filter) {
+  flex: 1 1 175px;
+}
+
+.filters .filter {
+  align-self: end;
+  min-height: 2.8rem;
 }
 
 h1 {
@@ -46,7 +74,33 @@ h1 {
 
 .intro {
   color: #465e60;
-  margin: .6rem 0 2rem;
+  margin: .6rem 0 1.25rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.toolbar p {
+  margin: 0 auto 0 0;
+  color: #465e60;
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.occupancy {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  accent-color: #086455;
 }
 
 .layout {
@@ -111,17 +165,38 @@ label {
 }
 
 select,
-button {
+button,
+input:not([type="checkbox"]),
+textarea {
   font: inherit;
   border-radius: .55rem;
   padding: .65rem .8rem;
 }
 
-select {
+select,
+input:not([type="checkbox"]),
+textarea {
   border: 1px solid #8da6a2;
   color: inherit;
   background: #fff;
   width: 100%;
+}
+
+fieldset {
+  border: 1px solid #d5e2df;
+  border-radius: .55rem;
+  margin: .25rem 0;
+  max-height: 13rem;
+  overflow: auto;
+  min-width: 0;
+}
+
+fieldset label {
+  padding: .25rem 0;
+}
+
+fieldset p {
+  margin: 0;
 }
 
 button {
@@ -150,6 +225,19 @@ button.secondary:hover {
   background: #d9eee8;
 }
 
+.danger {
+  background: #982f28;
+}
+
+.danger:hover {
+  background: #77231f;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
 :focus-visible {
   outline: 3px solid #247a9a;
   outline-offset: 3px;
@@ -164,7 +252,117 @@ button.secondary:hover {
 }
 
 #booked-members {
-  padding-left: 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+#booked-members li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid #d5e2df;
+}
+
+#booked-members button {
+  padding: .35rem .55rem;
+  font-size: .85rem;
+}
+
+.admin-panel {
+  margin-top: 1rem;
+}
+
+.admin-panel .actions select {
+  width: auto;
+}
+
+.admin-form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.admin-form .form-field,
+#activity-form label {
+  display: grid;
+  gap: .3rem;
+}
+
+.module-status:empty,
+#edit-feedback:empty {
+  display: none;
+}
+
+.module-status,
+#edit-feedback {
+  color: #086455;
+}
+
+.module-status.error,
+#edit-feedback {
+  color: #982f28;
+}
+
+dialog {
+  width: min(660px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  border: 1px solid #d5e2df;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #17292c9e;
+}
+
+dialog dd {
+  margin: 0 0 .6rem;
+}
+
+dialog dt {
+  font-weight: 650;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-block: .85rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption {
+  text-align: left;
+  margin-bottom: .45rem;
+  color: #465e60;
+}
+
+th,
+td {
+  border-bottom: 1px solid #d5e2df;
+  padding: .6rem .5rem;
+  vertical-align: top;
+}
+
+th {
+  background: #edf7f4;
+}
+
+td button {
+  padding: .35rem .55rem;
+  font-size: .85rem;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 700px) {

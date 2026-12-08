@@ -4,9 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Actividades · Gestión del gimnasio</title>
+  <title>Gestión del gimnasio · Ceuta Feet</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="admin.js" defer></script>
 </head>
 
 <body>
@@ -14,24 +15,61 @@
     <div class="container"><strong>Gestión del gimnasio</strong><span>Seminario 2 · Demo local</span></div>
   </header>
   <main class="container">
+    <nav class="tabs" aria-label="Subsistemas">
+      <button type="button" class="secondary" data-module="activities-module" aria-current="true">Actividades</button>
+      <button type="button" class="secondary" data-module="members-module">Inscripciones</button>
+      <button type="button" class="secondary" data-module="staff-module">Personal y recursos</button>
+      <button type="button" class="secondary" data-module="billing-module">Pagos y tarifas</button>
+    </nav>
+    <section id="activities-module" class="module">
     <h1>Actividades del gimnasio</h1>
-    <p class="intro">Consulta las plazas disponibles y reserva una para un socio.</p>
+    <p class="intro">Consulta el aforo, inscribe a un socio o cancela su reserva.</p>
+    <div class="toolbar">
+      <p id="summary">Cargando actividades…</p>
+      <button type="button" class="secondary" id="refresh">Actualizar</button>
+      <button type="button" id="create-activity" disabled>Añadir actividad</button>
+    </div>
+    <div class="toolbar filters">
+      <label>Instalación<select id="filter-facility"></select></label>
+      <label>Monitor<select id="filter-monitor"></select></label>
+      <label>Horario<select id="filter-status"><option value="">Activas y próximas</option><option>activa</option><option>próxima</option></select></label>
+      <label class="filter"><input type="checkbox" id="available-only"> Solo con plazas libres</label>
+    </div>
     <section class="layout" aria-label="Gestión de reservas">
       <div id="activities" class="activities" aria-label="Actividades disponibles"></div>
       <section class="panel" aria-labelledby="booking-title">
         <h2 id="booking-title">Reservar plaza</h2>
         <form id="booking">
           <label for="activity">Actividad</label>
-          <select id="activity" required></select>
-          <label for="member">Socio</label>
-          <select id="member" required></select>
-          <button type="submit">Confirmar reserva</button>
+          <select id="activity" required disabled></select>
+          <fieldset id="member-options"><legend>Socios</legend></fieldset>
+          <button type="submit" disabled>Confirmar reserva</button>
         </form>
         <p id="feedback" role="status"></p>
         <h3>Socios inscritos</h3>
         <ul id="booked-members"></ul>
       </section>
     </section>
+    </section>
+    <section id="members-module" class="module" hidden></section>
+    <section id="staff-module" class="module" hidden></section>
+    <section id="billing-module" class="module" hidden></section>
+    <dialog id="activity-editor" aria-labelledby="activity-editor-title">
+      <h2 id="activity-editor-title">Actividad</h2>
+      <form id="activity-form">
+        <label>Nombre<input name="name" required maxlength="120"></label>
+        <label>Instalación<select name="facilityId" required></select></label>
+        <label>Monitor<select name="monitorId" required></select></label>
+        <label>Inicio (hora de Madrid)<input type="datetime-local" name="startsAt" required></label>
+        <label>Plazas<input type="number" name="capacity" min="1" step="1" required></label>
+        <p id="edit-feedback" role="status"></p>
+        <div class="actions">
+          <button type="submit">Guardar</button>
+          <button type="button" class="secondary" id="close-editor">Cerrar</button>
+          <button type="button" class="danger" id="delete-activity">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
   </main>
   <template id="activity-card">
     <article class="card">
@@ -39,7 +77,11 @@
       <h2></h2>
       <p class="details"></p>
       <p class="availability"></p>
-      <button type="button" class="secondary">Seleccionar actividad</button>
+      <progress class="occupancy" aria-label="Ocupación"></progress>
+      <div class="actions">
+        <button type="button" class="secondary select-activity">Seleccionar</button>
+        <button type="button" class="secondary edit-activity">Editar</button>
+      </div>
     </article>
   </template>
 </body>

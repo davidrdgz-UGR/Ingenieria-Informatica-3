@@ -1,0 +1,20 @@
+{
+  "activities": [
+    { "id": "yoga", "name": "Yoga", "schedule": "Lunes · 18:00", "room": "Sala 1", "instructor": "Lucía", "capacity": 4 },
+    { "id": "ciclo", "name": "Ciclo indoor", "schedule": "Martes · 19:00", "room": "Sala de ciclo", "instructor": "Mario", "capacity": 2 },
+    { "id": "fuerza", "name": "Circuito de fuerza", "schedule": "Jueves · 17:30", "room": "Sala funcional", "instructor": "Nora", "capacity": 3 },
+    { "id": "pilates", "name": "Pilates", "schedule": "Viernes · 18:30", "room": "Sala 1", "instructor": "Lucía", "capacity": 5 }
+  ],
+  "members": [
+    { "id": "ana", "name": "Ana Romero" },
+    { "id": "bruno", "name": "Bruno Vidal" },
+    { "id": "carla", "name": "Carla León" },
+    { "id": "diego", "name": "Diego Martín" }
+  ],
+  "bookings": [
+    { "activityId": "yoga", "memberId": "ana" },
+    { "activityId": "ciclo", "memberId": "ana" },
+    { "activityId": "ciclo", "memberId": "bruno" },
+    { "activityId": "pilates", "memberId": "carla" }
+  ]
+}
