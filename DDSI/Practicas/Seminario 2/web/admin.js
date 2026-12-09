@@ -33,10 +33,7 @@
       options.headers = { "Content-Type": "application/json" };
       options.body = JSON.stringify(data);
     }
-    const response = await fetch("/api" + path, options);
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.message || "No se pudo completar la operación.");
-    return result;
+    return fetchGymData("/api" + path, options);
   }
 
   function statusLine() {
@@ -363,7 +360,7 @@
       ];
       const filters = createForm([
         field("member_id", "Socio", "select", { options: personOptions(members) }),
-        field("status", "Estado", "select", { options: choices(["pendiente", "pagado", "todos"]) }),
+        field("status", "Estado", "select", { options: choices(["todos", "pendiente", "pagado"]) }),
         field("concept", "Concepto", "text", { required: false }),
         field("method", "Método", "select", { required: false, options: [["", "Todos"], ...methods] }),
         field("start", "Desde", "date", { required: false }),
@@ -407,9 +404,7 @@
         loadPayments({ ...readForm(filters), page: 1 });
       });
       filters.elements.member_id.addEventListener("change", () => {
-        paymentQuery = undefined;
-        results.replaceChildren();
-        report(paymentsStatus, "");
+        loadPayments({ ...readForm(filters), page: 1 });
       });
 
       async function history(rate) {
@@ -438,6 +433,8 @@
       );
       report(status, message);
       if (paymentQuery) loadPayments(paymentQuery);
+      else if (filters.elements.member_id.value) loadPayments({ ...readForm(filters), page: 1 });
+      else report(paymentsStatus, "Da de alta a un socio para consultar sus pagos.");
     } catch (error) {
       report(status, error.message, true);
     }

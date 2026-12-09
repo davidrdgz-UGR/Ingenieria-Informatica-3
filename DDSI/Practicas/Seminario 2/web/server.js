@@ -16,7 +16,7 @@ app.use("/api", (_request, response) => {
 });
 
 for (const file of ["index.html", "app.js", "admin.js", "styles.css"]) {
-  const route = file === "index.html" ? "/" : "/" + file;
+  const route = file === "index.html" ? ["/", "/index.html"] : "/" + file;
   app.get(route, (_request, response) => response.sendFile(file, { root }));
 }
 

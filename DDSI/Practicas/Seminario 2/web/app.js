@@ -176,6 +176,21 @@ function renderSchedule() {
   renderMembers();
 }
 
+async function fetchGymData(path, options) {
+  const connectionError = "No se pudo conectar con la API. Inicia el servidor de Ceuta Feet y abre http://127.0.0.1:3000 desde el navegador.";
+  if (location.protocol === "file:") throw new Error(connectionError);
+
+  const response = await fetch(path, options).catch(() => {
+    throw new Error(connectionError);
+  });
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error(connectionError);
+  }
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || "No se pudo completar la operación.");
+  return data;
+}
+
 async function request(path, options, fromEditor = false) {
   if (busy) return;
   busy = true;
@@ -187,21 +202,14 @@ async function request(path, options, fromEditor = false) {
   report("Consultando el servidor…");
 
   try {
-    const response = await fetch(path, options);
-    const data = await response.json();
-    if (!response.ok) {
-      report(data.message, true);
-      if (!schedule) summary.textContent = "No se pudieron cargar las actividades.";
-      return;
-    }
-
+    const data = await fetchGymData(path, options);
     schedule = data;
     renderSchedule();
     if (fromEditor) editor.close();
     showFeedback(data.message ?? "");
-  } catch {
+  } catch (error) {
     if (!schedule) summary.textContent = "No se pudieron cargar las actividades.";
-    report("No se pudo obtener una respuesta del servidor. Actualiza la lista para comprobar el estado.", true);
+    report(error.message, true);
   } finally {
     busy = false;
     updateControls();
