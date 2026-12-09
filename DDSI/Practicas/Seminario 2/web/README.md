@@ -57,4 +57,8 @@ El esquema relaciona `members` con `activities` a través de `bookings`. Los mon
 4. En **Pagos y tarifas**, selecciona a Ana Romero y consulta sus pagos pendientes. Registra el cobro de ejemplo y cambia el filtro a **pagado** para ver el resultado.
 5. Reinicia el servidor y comprueba que los cambios siguen guardados.
 
+## Ejercicio de integración con SQLite
+
+Se ejecutó el ejemplo ESM de la [guía de integración de bases de datos de Express](https://expressjs.com/en/guide/database-integration/#sqlite) con Node.js 22.14.0. El ejercicio creó una tabla y un registro ficticio en SQLite en memoria. Una petición a `GET /users/1` devolvió el registro en JSON con código HTTP 200 y `GET /users/99` devolvió HTTP 404. Se usó un puerto temporal para probar el ejemplo de forma independiente.
+
 El [enunciado del seminario](../info/Seminario2_DDSI_2026_2027.pdf) indica que la opción de estudiar un framework web requiere consulta previa con el profesorado. La entrega oficial también pide referenciar el tutorial utilizado y documentar las aportaciones de cada integrante.
