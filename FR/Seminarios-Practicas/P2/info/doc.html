@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>doc.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="documentación-practica-2--fr"><strong>DOCUMENTACIÓN PRACTICA 2 | FR</strong></h2>
+<h3 id="1---introducción"><strong>1 - INTRODUCCIÓN</strong></h3>
+<p>En esta práctica vamos a crear una aplicación servidor-cliente mediante sockets en python, el servidor recibira peticiones del cliente sobre una lista de tareas. <br>
+El cliente tendrá una serie de acciones posibles, y el servidor, en su propia interfaz irá mostrando todos los cambios y conexiones de la aplicación.</p>
+<p>Las aplicaciones cliente-servidor, se basan en  que el servidor tiene ciertos recursos que necesita el cliente para operar, y este se los ofrece y gestiona en base a lo que necesite la aplicación.</p>
+<p>A diferencia del ejemplo proporcionado en el guion, que utiliza UDP y permite enviar datagramas sin establecer una conexión previa, nuestra aplicación utiliza TCP, que establece una conexión entre cliente y servidor y garantiza la entrega ordenada y fiable de los datos.</p>
+<p>Ambos usan la libreria <code>socket</code> aunque en cuanto a código tenemos una serie de diferencias dependiendo del Protocolo.</p>
+<p><strong>UDP</strong> → Al crear el socket usamos <code>SOCK_DGRAM</code> y para asociar el puerto <code>bind()</code>, al ser UDP no necesitamos muchas de las funciones, como las de escucha, conexión o aceptación, ya que como dijimos antes no esta orientado a conexion, para envio de datos <code>sendto()</code> y para recepción <code>recvfrom()</code>, identifica al cliente en cada datagrama y se comunica por datagramas independientes.</p>
+<p><strong>TCP</strong> → Al crear el socket usamos <code>SOCK_STREAM</code> y asociamos el puerto de la misma forma, en este caso usamos funciones para escucha, conexión y aceptación, <code>listen() / connect() / accept()</code>. Para envío y recepción de datos <code>sendall() / makefile() o readline()</code>. Se identifica al cliente al aceptar la conexión y la comunicación se basa en el flujo continuo de bytes.</p>
+<h3 id="2---diseño-de-aplicación"><strong>2 - DISEÑO DE APLICACIÓN</strong></h3>
+<p>Se basa en un servidor centralizado que se encarga de gestionar las tareas pendientes y atender las peticiones de los diferentes clientes conectados. La comunicación se realiza utilizando mensajes en formato JSON para el intercambio de información.</p>
+<p><strong>Servidor:</strong> responsable de recibir y procesar las peticiones, gestionar las tareas y mantener actualizado el tablero central. <br>
+<strong>Cliente:</strong> proporciona una interfaz interactiva que permite al usuario publicar, consultar y completar tareas. <br>
+<strong>Almacenamiento:</strong> mediante el archivo datos.json, se conservan las tareas pendientes y el contador de identificadores incluso después de reiniciar el servidor.</p>
+<ul>
+<li>1.El servidor se inicia y queda a la espera de conexiones en el puerto 9999.</li>
+<li>2.El cliente establece una conexión TCP con el servidor.</li>
+<li>3.El usuario selecciona una operación mediante el menú.</li>
+<li>4.El cliente envía una petición en formato JSON.</li>
+<li>5.El servidor procesa la petición, realiza las modificaciones necesarias y devuelve una respuesta.</li>
+<li>6.El cliente recibe la respuesta y muestra el resultado al usuario.</li>
+<li>7.La conexión permanece activa hasta que el usuario decide finalizar la sesión.</li>
+</ul>
+<p>He decidido por gusto propio hacer una organización y separación del código de cada apartado separando sus funcionalidades, para evitar tener un archivo con todo que fuese menos legible, incluyendo clases y funciones. Muchos de ellos son simplemente formateo de la interfaz y los mensajes entre el cliente y servidor.</p>
+<p><img src="img/cap1.png" alt="cap1"></p>
+<h3 id="3---servidor"><strong>3 - SERVIDOR</strong></h3>
+<p>El servidor es el componente principal de la aplicación.
+Se encarga de aceptar las conexiones de los clientes, procesar sus peticiones, gestionar las tareas pendientes y mantener actualizado el tablero central.</p>
+<p>Como dijimos antes creamos un socket IPv4(AF_INET) y el protocolo TCP(SOCK_STREAM), y lo asociamos al puerto correspondiente (9999).</p>
+<p>Primero iniciamos el servidor</p>
+<pre class="hljs"><code><div>
+socketServidor = socket(AF_INET, SOCK_STREAM)
+
+<span class="hljs-comment"># Como dejamos el primer parametro vacio, escuchamos por todas las interfaces de IPv4.</span>
+socketServidor.bind((<span class="hljs-string">&quot;&quot;</span>, puertoServidor)) 
+socketServidor.listen(colaConexiones)
+
+
+<span class="hljs-comment"># ACEPTACIÓN Y CONEXIONES</span>
+<span class="hljs-comment"># Con accept() creamos una espera hasta que llega una nueva conexión.</span>
+<span class="hljs-comment"># Además gracias a esta espera, el while TRUE no afecta al rendimiento y mantiene el programa vivo</span>
+conexion, IPCliente = socketServidor.accept()
+
+<span class="hljs-comment"># Para permitir la conexión simultánea de varios clientes, se crea un hilo de ejecución independiente para atender a cada uno de ellos.</span>
+hilo = Thread(
+    target=atenderCliente,
+    args=(estado, conexion, IPCliente)
+)
+hilo.start()
+
+</div></code></pre>
+<p>Y para la gestión de tareas el servidor procesa las peticiones recibidas en función de la acción indicada por el cliente. <br>
+Publicar tareas, Completar tareas, listar tareas y accion incorrecta.</p>
+<pre class="hljs"><code><div>
+<span class="hljs-comment"># Este es el formato en JSON que tienen las tareas.</span>
+tarea = {
+    <span class="hljs-string">&quot;codigo&quot;</span>: codigo,           <span class="hljs-comment"># T-001</span>
+    <span class="hljs-string">&quot;hora&quot;</span>: hora,               <span class="hljs-comment"># HH-MM-SS</span>
+    <span class="hljs-string">&quot;texto&quot;</span>: peticion[<span class="hljs-string">&quot;texto&quot;</span>]  <span class="hljs-comment"># Texto de tarea</span>
+}
+
+codigo = <span class="hljs-string">f&quot;T-<span class="hljs-subst">{estado.contador:03d}</span>&quot;</span>
+hora = datetime.now().strftime(<span class="hljs-string">&quot;%H:%M:%S&quot;</span>)
+
+</div></code></pre>
+<h3 id="4---cliente"><strong>4 - CLIENTE</strong></h3>
+<p>El cliente es el componente encargado de proporcionar al usuario una interfaz interactiva para comunicarse con el servidor. Permite publicar nuevas tareas, consultar las existentes y marcarlas como completadas, sin necesidad de acceder directamente al servidor ni a su almacenamiento.</p>
+<p>La conexión se realiza igual que en el servidor, creando un Socket y usando la función <code>socketCliente.connect((nombreServidor, puertoServidor))</code>.</p>
+<p>Una vez iniciada la conexión tendremos un Menú de opciones, cada opción hará alguna de las funciones mencionadas anteriormente, enviando los datos necesarios al servidor con el formato correspondiente.</p>
+<pre class="hljs"><code><div>
+peticion = {
+    <span class="hljs-string">&quot;accion&quot;</span>: <span class="hljs-string">&quot;nuevaTarea&quot;</span>,
+    <span class="hljs-string">&quot;texto&quot;</span>: texto
+}
+
+peticion = {
+    <span class="hljs-string">&quot;accion&quot;</span>: <span class="hljs-string">&quot;completada&quot;</span>,
+    <span class="hljs-string">&quot;codigo&quot;</span>: codigo
+}
+
+</div></code></pre>
+<p>Después de enviar una petición, el cliente espera la respuesta del servidor, comprueba el estado de la operación y muestra al usuario el resultado correspondiente.</p>
+<p>Una de las características principales de la aplicación es que permite realizar múltiples operaciones utilizando una misma conexión TCP.</p>
+<p>Para ello, el menú se ejecuta dentro de un bucle que mantiene activa la sesión hasta que el usuario selecciona la opción de salir. De esta manera, se evita tener que establecer y cerrar una nueva conexión para cada petición, una vez terminamos cerramos conexion ( <code>socketCliente.close()</code> ).</p>
+<p>Debido a que los sockets transmiten datos en forma de bytes, es necesario convertir los diccionarios de Python a texto JSON y posteriormente codificarlos mediante UTF-8.</p>
+<p>Para evitar duplicar código entre el cliente y el servidor, se ha creado el archivo común protocolo.py, que contiene las funciones encargadas de realizar estas operaciones.</p>
+<pre class="hljs"><code><div>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">codificarMensaje</span>(<span class="hljs-params">mensaje</span>):
+    <span class="hljs-keyword">return</span> (json.dumps(mensaje) + <span class="hljs-string">&quot;\n&quot;</span>).encode(<span class="hljs-string">&quot;utf-8&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">decodificarMensaje</span>(<span class="hljs-params">mensaje</span>):
+    <span class="hljs-keyword">return</span> json.loads(mensaje.decode(<span class="hljs-string">&quot;utf-8&quot;</span>))
+    
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">enviarMensaje</span>(<span class="hljs-params">conexion, mensaje</span>):
+    conexion.sendall(codificarMensaje(mensaje))
+
+<span class="hljs-comment"># Con esta funcion, el receptor puede identificar dónde termina cada petición o respuesta, para controlar el flujo de bytes</span>
+<span class="hljs-keyword">with</span> conexion.makefile(<span class="hljs-string">&quot;rb&quot;</span>) <span class="hljs-keyword">as</span> entrada:
+    mensaje = entrada.readline(maxMensaje + <span class="hljs-number">1</span>)
+</div></code></pre>
+<h3 id="5---mejoras"><strong>5 - MEJORAS</strong></h3>
+<p>Durante el desarrollo de la práctica se han incorporado funcionalidades adicionales a las solicitadas en el enunciado, con el objetivo de mejorar la organización, la robustez y la usabilidad de la aplicación.</p>
+<p>Se ha incorporado un sistema de almacenamiento mediante el archivo datos.json, que permite conservar las tareas pendientes y el contador de identificadores tras finalizar o reiniciar el servidor.</p>
+<p>Mediante el uso de hilos de ejecución (Thread), el servidor puede atender a varios clientes simultáneamente. <br>
+Además, se utiliza un mecanismo de exclusión mutua (Lock) para evitar conflictos cuando varios clientes acceden o modifican los datos compartidos.</p>
+<p>El código se ha dividido en diferentes archivos y módulos, separando las responsabilidades de cada componente. <br>
+Esta organización permite mejorar la legibilidad, facilitar el mantenimiento y reutilizar funciones comunes entre el cliente y el servidor.</p>
+<p>Se han incorporado mecanismos para gestionar diferentes situaciones inesperadas y un cierre controlado con Ctrl+C.</p>
+<p>Y un modo Debug para darnos más información del flujo que siguen las conexiones y los cambios que van ocurriendo en el servidor.</p>
+<h3 id="6---estructura"><strong>6 - ESTRUCTURA</strong></h3>
+<p><strong>Archivos principales</strong></p>
+<ul>
+<li><strong>servidor.py</strong> -&gt; 	Inicialización, ejecución y cierre del servidor.</li>
+<li><strong>cliente.py</strong> -&gt; 	Inicio del cliente y gestión del menú principal.</li>
+<li><strong>config.py</strong> -&gt; 	    Configuración centralizada de los parámetros de la aplicación.</li>
+<li><strong>protocolo.py</strong> -&gt; 	Codificación, decodificación y envío de mensajes JSON.</li>
+<li><strong>datos.json</strong> -&gt; 	Almacenamiento persistente de las tareas y del contador.</li>
+</ul>
+<p><strong>/server/</strong></p>
+<ul>
+<li>/server/<strong>estado.py</strong> -&gt;  	    Gestión del estado compartido del servidor.</li>
+<li>/server/<strong>almacenamiento.py</strong> -&gt;  Carga, validación y guardado de datos.</li>
+<li>/server/<strong>acciones.py</strong> -&gt;    	Procesamiento de las peticiones y gestión de tareas.</li>
+<li>/server/<strong>conexiones.py</strong> -&gt;  	Atención a clientes y registro de su actividad.</li>
+<li>/server/<strong>interfaz.py</strong> -&gt;    	Visualización del tablero, conexiones e historial.</li>
+</ul>
+<p><strong>/client/</strong></p>
+<ul>
+<li>/client/<strong>comunicacion.py</strong> -&gt;    Recepción y validación de respuestas y consulta de tareas.</li>
+<li>/client/<strong>interfaz.py</strong> -&gt;    	Visualización del menú y de la tabla de tareas pendientes.</li>
+</ul>
+<h3 id="7---pruebas--imagenes"><strong>7 - PRUEBAS / IMAGENES</strong></h3>
+<p>A continuación tenemos un ejemplo del funcionamiento, conectandonos con el servidor desde 2 terminales a la vez, viendo como avanzan tanto la interfaz del servidor como la de los clientes.</p>
+<p><img src="img/cap2.png" alt="alt text">
+<img src="img/cap3.png" alt="alt text">
+<img src="img/cap4.png" alt="alt text">
+<img src="img/cap5.png" alt="alt text"></p>
+
+</body>
+</html>

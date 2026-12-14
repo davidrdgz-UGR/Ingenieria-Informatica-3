@@ -181,3 +181,10 @@ Y un modo Debug para darnos más información del flujo que siguen las conexione
 
 
 ### **7 - PRUEBAS / IMAGENES**
+
+A continuación tenemos un ejemplo del funcionamiento, conectandonos con el servidor desde 2 terminales a la vez, viendo como avanzan tanto la interfaz del servidor como la de los clientes.
+
+![alt text](img/cap2.png)
+![alt text](img/cap3.png)
+![alt text](img/cap4.png)
+![alt text](img/cap5.png)
